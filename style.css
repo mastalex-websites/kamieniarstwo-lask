@@ -1,0 +1,356 @@
+/* Kamieniarstwo Łask — kolorystyka kamienia: szary wizualizacji, wapień, cyprys, grafit.
+   Krój nagłówków: Cinzel (litery jak kute w płycie), tekst: Jost, cytaty: EB Garamond. */
+:root{
+  --szary:#c9c5ca;        /* tło wizualizacji 3D — tło hero i ramki zdjęcia */
+  --wapien:#eeece8;       /* tło strony */
+  --bialy:#f8f7f4;
+  --cyprys:#243128;       /* ciemna zieleń z referencji żałobnej */
+  --cyprys2:#1a241e;
+  --grafit:#1b1d1c;
+  --tusz:#232624;
+  --tusz2:#5d625e;
+  --porost:#d5d9c3;       /* jasna pigułka na ciemnym tle */
+  --linia:rgba(27,29,28,.14);
+  --wrap:min(1240px,calc(100% - 2*clamp(20px,4vw,64px)));
+  --r:22px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{overflow-x:clip}
+body{margin:0;background:var(--wapien);color:var(--tusz);font:300 16.5px/1.65 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,figure,blockquote,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyprys);outline-offset:3px}
+.wrap{width:var(--wrap);margin-inline:auto}
+.sek{padding:clamp(70px,9vw,130px) 0}
+.sek--ciasna{padding:clamp(40px,5vw,70px) 0}
+.tyt{font:400 clamp(26px,2.6vw,38px)/1.18 Cinzel,serif;letter-spacing:.02em}
+.tyt--duzy{font-size:clamp(30px,3.6vw,52px);line-height:1.1}
+
+/* przyciski — pigułki */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;
+  font-size:14px;font-weight:400;letter-spacing:.03em;transition:background .3s ease,color .3s ease}
+.btn--ciemny{background:var(--cyprys);color:var(--bialy)}
+.btn--ciemny:hover{background:var(--grafit)}
+.btn--jasny{background:var(--porost);color:var(--cyprys2)}
+.btn--jasny:hover{background:var(--bialy)}
+.pig{display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;background:var(--cyprys);color:var(--bialy);font-size:13px;transition:background .3s}
+.pig:hover{background:var(--grafit)}
+
+/* ===== PASEK ===== */
+.bar{position:fixed;z-index:50;top:14px;left:50%;transform:translateX(-50%);width:var(--wrap);height:62px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 10px 0 18px;border-radius:999px;
+  background:rgba(248,247,244,.72);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  transition:background .4s ease,color .4s ease,border-color .4s ease}
+.logo{display:flex;align-items:center;gap:10px;font:500 15px/1 Cinzel,serif;letter-spacing:.06em}
+.logo svg{width:28px;height:28px}
+.logo small{display:block;font:300 11px/1.4 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.nav{display:flex;align-items:center;gap:30px;font-size:14px}
+.nav-grupa{position:relative}
+.nav-gl{display:inline-flex;align-items:center;gap:6px;padding:6px 0}
+.nav-gl i{font-style:normal;font-size:10px;opacity:.6;transition:transform .3s ease}
+.nav-grupa:hover .nav-gl i,.nav-grupa:focus-within .nav-gl i{transform:rotate(180deg)}
+.nav-panel{position:absolute;left:50%;top:calc(100% + 20px);min-width:280px;transform:translate(-50%,6px);padding:8px;border-radius:16px;
+  background:var(--bialy);color:var(--tusz);border:1px solid var(--linia);box-shadow:0 24px 50px -24px rgba(0,0,0,.35);
+  opacity:0;visibility:hidden;transition:opacity .25s ease,transform .25s ease,visibility .25s}
+.nav-panel::before{content:"";position:absolute;left:0;right:0;top:-22px;height:22px}
+.nav-grupa:hover .nav-panel,.nav-grupa:focus-within .nav-panel{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.nav-panel a{display:block;padding:10px 14px;border-radius:10px;transition:background .2s}
+.nav-panel a:hover{background:var(--wapien)}
+.nav-panel b{display:block;font-weight:400;font-size:14.5px}
+.nav-panel small{display:block;font-size:12px;color:var(--tusz2)}
+.bar-tel{height:42px;padding:0 20px}
+.burger{display:none;width:44px;height:44px;border-radius:50%;position:relative}
+.burger i{position:absolute;left:13px;right:13px;height:1.4px;background:currentColor;transition:transform .3s}
+.burger i:first-child{top:18px}.burger i:last-child{top:25px}
+.burger[aria-expanded="true"] i:first-child{transform:translateY(3.5px) rotate(45deg)}
+.burger[aria-expanded="true"] i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+body.ciemne .bar{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:var(--bialy)}
+body.ciemne .bar-tel{background:var(--porost);color:var(--cyprys2)}
+
+/* ===== HERO ===== */
+.scena{position:relative}
+.kamera{position:relative;overflow:hidden}
+.pomnik{background:var(--szary);overflow:hidden}
+.pomnik img{position:absolute;left:50%;top:56%;height:80%;width:auto;max-width:none;transform:translate(-50%,-50%);
+  -webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent 100%);mask-image:radial-gradient(closest-side,#000 74%,transparent 100%)}
+.napis{position:absolute;z-index:3;left:0;right:0;top:clamp(96px,17vh,170px);text-align:center;white-space:nowrap;
+  font:400 9.2vw/.9 Cinzel,serif;letter-spacing:-.005em;color:var(--bialy);text-shadow:0 2px 40px rgba(27,29,28,.22);pointer-events:none}
+.napis span{display:inline-block}
+.napis .w3{display:block;font:300 clamp(16px,1.6vw,24px)/1 Jost,sans-serif;letter-spacing:.5em;text-transform:uppercase;
+  color:var(--tusz);text-shadow:none;margin-top:18px;padding-left:.5em}
+.h-rog{position:absolute;z-index:3;left:clamp(20px,4vw,64px);bottom:clamp(24px,5vh,48px);font-size:14px;line-height:1.5;color:var(--tusz)}
+.h-karty{position:absolute;z-index:3;right:clamp(20px,4vw,64px);bottom:clamp(24px,5vh,48px);display:grid;grid-template-columns:repeat(3,112px);gap:10px;align-items:end}
+.h-k{display:block;background:var(--bialy);border-radius:18px;padding:6px 6px 8px;box-shadow:0 18px 40px -26px rgba(0,0,0,.45);transition:transform .3s ease}
+.h-k:hover{transform:translateY(-4px)}
+.h-k img{width:100%;height:78px;object-fit:cover;border-radius:13px}
+.h-k span{display:block;text-align:center;font-size:12.5px;margin-top:6px}
+.h-k-opis{grid-column:1/3;font-size:13px;line-height:1.4;color:var(--tusz);padding-top:10px}
+.h-karty .btn{grid-column:3;height:40px;padding:0 14px;font-size:12.5px;margin-top:10px;white-space:nowrap}
+
+/* stan B: ciemny blok, karta z cytatem, etykieta na zdjęciu */
+.h-blok{background:var(--cyprys);color:var(--bialy);border-radius:var(--r);padding:clamp(28px,3vw,48px)}
+.h-tyt{font:400 clamp(26px,min(2.7vw,4.6vh),44px)/1.14 Cinzel,serif;letter-spacing:.015em}
+.h-blok p{margin-top:16px;max-width:44ch;color:rgba(248,247,244,.78);font-size:clamp(14.5px,min(1.1vw,2vh),17px)}
+.h-akcje{display:flex;align-items:center;gap:22px;margin-top:24px;flex-wrap:wrap}
+.h-tel{font-size:16px;line-height:1.3}
+.h-tel span{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.h-cytat{background:var(--bialy);border-radius:var(--r);padding:clamp(22px,2.4vw,36px);box-shadow:0 30px 60px -40px rgba(0,0,0,.4)}
+.h-cytat blockquote{font:italic 400 clamp(19px,min(1.6vw,2.8vh),25px)/1.4 'EB Garamond',serif}
+.h-cytat figcaption{margin-top:14px;font-size:13px;color:var(--tusz2);letter-spacing:.04em}
+.h-cytat cite{font-style:normal}
+.p-etykieta{position:absolute;right:22px;bottom:22px;padding:14px 18px;border-radius:14px;background:rgba(248,247,244,.55);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.6);font-size:13px;line-height:1.35}
+.p-etykieta b{display:block;font-weight:400;font-size:14.5px}
+.p-etykieta span{color:var(--tusz2)}
+.p-etykieta::before{content:"";position:absolute;right:100%;top:50%;width:70px;height:1px;background:rgba(27,29,28,.35)}
+.p-etykieta::after{content:"";position:absolute;right:calc(100% + 66px);top:calc(50% - 4px);width:9px;height:9px;border-radius:50%;background:var(--bialy);box-shadow:0 0 0 4px rgba(248,247,244,.4)}
+
+/* KINO: kamera przypięta, elementy na stałych miejscach; ruch nadaje skrypt */
+.kino #start{height:320vh}
+.kino .scena .kamera{position:sticky;top:0;height:100vh}
+.kino .pomnik{position:absolute;z-index:1;left:0;top:0;width:100%;height:100%}
+.kino .h-blok{position:absolute;z-index:4;left:clamp(20px,3vw,48px);top:clamp(96px,13vh,124px);width:min(46vw,640px)}
+.kino .h-cytat{position:absolute;z-index:4;left:clamp(60px,8vw,130px);bottom:clamp(20px,4vh,40px);width:min(38vw,520px)}
+.kino .slot-b{position:absolute;left:39vw;top:96px;right:clamp(20px,3vw,48px);bottom:clamp(20px,3vw,40px);visibility:hidden}
+.kino .h-blok,.kino .h-cytat,.kino .p-etykieta{visibility:hidden}
+
+/* ===== O FIRMIE — schodkowe karty ===== */
+.of-scena{display:grid;grid-template-columns:repeat(12,1fr);column-gap:16px;align-items:start}
+.of-foto{grid-column:1/6;grid-row:1;border-radius:var(--r);overflow:hidden;background:var(--szary);aspect-ratio:4/5}
+.of-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.of-karta{grid-column:5/10;grid-row:1;margin-top:clamp(60px,9vw,130px);position:relative;z-index:2;background:var(--bialy);
+  border-radius:var(--r);padding:clamp(28px,3.4vw,52px);box-shadow:0 34px 70px -44px rgba(0,0,0,.45)}
+.of-karta p{margin-top:16px;color:var(--tusz2);font-size:16px}
+.of-karta .tyt{font-size:clamp(26px,2.5vw,38px)}
+.podpis{font:400 clamp(32px,2.8vw,44px)/1 'Pinyon Script',cursive;color:var(--tusz)!important;margin-top:26px!important}
+.of-rola{font-size:12px!important;letter-spacing:.14em;text-transform:uppercase;margin-top:8px!important}
+.of-zasady{grid-column:9/13;grid-row:1;margin-top:clamp(240px,27vw,400px);position:relative;z-index:3;background:var(--cyprys);color:var(--bialy);
+  border-radius:var(--r);padding:clamp(26px,3vw,44px)}
+.of-zasady h3{font:400 12px/1 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(248,247,244,.6);margin-bottom:8px}
+.of-zasady li{display:grid;grid-template-columns:38px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid rgba(248,247,244,.14)}
+.of-zasady li:last-child{border-bottom:0;padding-bottom:0}
+.of-zasady i{font:normal 400 15px/1.5 Cinzel,serif;color:var(--porost)}
+.of-zasady b{display:block;font-weight:400;font-size:16px}
+.of-zasady span{font-size:14px;color:rgba(248,247,244,.66)}
+
+/* ===== NASZA DZIAŁALNOŚĆ — dwa rzędy kart różnej wysokości ===== */
+#uslugi{overflow:hidden}
+.u-rzad{display:flex;gap:14px;padding:0 clamp(20px,4vw,64px)}
+.u-rzad--gora{align-items:flex-end}
+.u-rzad--dol{align-items:flex-start}
+.u-opis{flex:1.15;min-height:440px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;background:var(--cyprys);color:var(--bialy);border-radius:var(--r);padding:clamp(26px,3vw,44px)}
+.u-opis p{color:rgba(248,247,244,.74);max-width:40ch}
+.u-opis .btn{align-self:flex-start;margin-top:10px}
+.u-k{position:relative;display:block;border-radius:var(--r);overflow:hidden;background:var(--szary)}
+.u-k img{width:100%;height:100%;object-fit:cover;transition:transform .9s ease}
+.u-k:hover img{transform:scale(1.03)}
+.u-k--a{flex:1;height:560px}
+.u-k--b{flex:1.1;height:380px}
+.u-k--c{flex:1.35;height:400px}
+.u-k--d{flex:.8;height:270px}
+.u-k--e{flex:.8;height:330px}
+.u-k--f{flex:1;height:290px}
+.u-et{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:10px;padding:12px 12px 12px 18px;border-radius:16px;
+  background:rgba(248,247,244,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.55)}
+.u-et b{font:400 clamp(16px,1.35vw,20px)/1.2 Cinzel,serif;flex:1}
+.u-et small{position:absolute;left:18px;bottom:100%;margin-bottom:8px;padding:4px 10px;border-radius:999px;background:rgba(248,247,244,.62);backdrop-filter:blur(10px);font-size:12px}
+.u-et i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--cyprys);color:var(--bialy);font-style:normal;font-size:14px;flex:none;transition:transform .3s}
+.u-k:hover .u-et i{transform:rotate(45deg)}
+.u-pas{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;margin-block:14px;border-top:1px solid var(--linia);border-bottom:1px solid var(--linia)}
+.u-pas p{font:400 clamp(17px,1.6vw,24px)/1.3 Cinzel,serif}
+.u-pas a{font-size:14.5px;white-space:nowrap;border-bottom:1px solid var(--linia);padding-bottom:3px}
+.u-pas a:hover{border-color:var(--tusz)}
+
+/* ===== KAMIEŃ — ciemne pasmo ===== */
+#kamienie{background:var(--cyprys2);color:var(--bialy)}
+#kamienie .kamera{display:flex;align-items:center;padding:clamp(70px,8vw,110px) 0}
+.ka-siatka{display:grid;grid-template-columns:minmax(260px,.8fr) 1.4fr;gap:clamp(24px,4vw,60px);align-items:center}
+.ka-duze{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:550/750;max-height:72vh;background:#2b3530}
+.ka-duze img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
+.ka-duze img.on{opacity:1}
+.ka-duze figcaption{position:absolute;left:16px;bottom:16px;z-index:2;padding:8px 14px;border-radius:999px;background:rgba(26,36,30,.6);backdrop-filter:blur(8px);font-size:13.5px}
+.ka-prawa{min-width:0}
+.ka-prawa>p{margin-top:18px;color:rgba(248,247,244,.72);max-width:52ch}
+.ka-licz{display:flex;align-items:center;gap:8px;margin-top:28px;font-size:13px;letter-spacing:.1em;color:rgba(248,247,244,.6)}
+.ka-licz i{flex:1;height:1px;background:rgba(248,247,244,.18);margin-left:12px;position:relative}
+.ka-licz b{position:absolute;inset:0;background:var(--porost);transform-origin:left;transform:scaleX(0)}
+.ka-taca{margin-top:18px;background:var(--wapien);border-radius:var(--r);padding:12px;overflow:hidden}
+.ka-tor{display:flex;gap:10px}
+.ka-tor li{flex:0 0 clamp(120px,10.5vw,150px);color:var(--tusz);font-size:13px;text-align:center;cursor:pointer}
+.ka-tor li img{width:100%;aspect-ratio:3/3.4;object-fit:cover;border-radius:14px;margin-bottom:8px;outline:2px solid transparent;outline-offset:2px;transition:outline-color .3s}
+.ka-tor li.on img{outline-color:var(--cyprys)}
+
+/* ===== PROJEKTY 3D ===== */
+.pr-panel{position:relative;margin:12px;border-radius:26px;background:var(--szary);
+  display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(20px,3vw,48px);align-items:center;padding:clamp(40px,5vw,72px) clamp(20px,4vw,64px)}
+.pr-ekran{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--szary);box-shadow:0 40px 80px -40px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.35);max-height:calc(100vh - 170px);justify-self:center;width:100%}
+.pr-ekran img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.pr-ekran img.on{opacity:1}
+.pr-szklo{background:var(--bialy);box-shadow:0 30px 60px -40px rgba(0,0,0,.35);border-radius:var(--r);padding:clamp(24px,2.6vw,40px);backdrop-filter:blur(12px)}
+.pr-szklo p{margin-top:12px;color:var(--tusz2)}
+.pr-min{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0 24px}
+.pr-min button{text-align:left;font-size:11.5px;line-height:1.3;color:var(--tusz2)}
+.pr-min img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;margin-bottom:6px;outline:2px solid transparent;outline-offset:2px;transition:outline-color .3s}
+.pr-min button.on img{outline-color:var(--cyprys)}
+.pr-min button.on{color:var(--tusz)}
+
+/* ===== PROCES ===== */
+.pc-siatka{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+.pc-lewa{background:var(--bialy);border-radius:var(--r);padding:clamp(26px,3.4vw,48px)}
+.pc-kroki{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px;position:relative}
+.pc-kroki::before{content:"";position:absolute;left:24px;right:24px;top:24px;height:1px;background:var(--linia)}
+.pc-kroki li{position:relative;font-size:14px;color:var(--tusz2)}
+.pc-kroki i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--linia);background:var(--bialy);font:normal 400 14px/1 Cinzel,serif;color:var(--tusz);margin-bottom:16px}
+.pc-kroki b{display:block;font-weight:400;font-size:16.5px;color:var(--tusz);margin-bottom:4px}
+.pc-karta{background:var(--cyprys);color:var(--bialy);border-radius:var(--r);padding:clamp(26px,3.4vw,48px);display:flex;flex-direction:column;gap:14px}
+.pc-karta h3{font:400 clamp(22px,2vw,28px)/1.2 Cinzel,serif}
+.pc-karta p{color:rgba(248,247,244,.74)}
+.pc-adres{font:italic 400 21px/1.35 'EB Garamond',serif;color:var(--bialy)!important}
+.pc-karta .btn{align-self:flex-start;margin-top:auto}
+
+/* ===== PYTANIA ===== */
+.py-siatka{display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(28px,5vw,80px);align-items:start}
+.py-foto{border-radius:var(--r);overflow:hidden;aspect-ratio:550/750;max-width:380px}
+.py-foto img{width:100%;height:100%;object-fit:cover}
+.py-lista{margin-top:26px}
+.py-lista details{border:1px solid var(--linia);border-radius:16px;margin-bottom:10px;background:var(--bialy);transition:background .3s}
+.py-lista details[open]{background:var(--cyprys);color:var(--bialy);border-color:var(--cyprys)}
+.py-lista summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;font-size:16.5px}
+.py-lista summary::-webkit-details-marker{display:none}
+.py-lista summary::after{content:"";width:9px;height:9px;border-right:1.3px solid currentColor;border-bottom:1.3px solid currentColor;transform:rotate(45deg);transition:transform .3s;flex:none;margin-top:-4px}
+.py-lista details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.py-lista details p{padding:0 22px 20px;color:rgba(248,247,244,.78);max-width:62ch}
+
+/* ===== KONTAKT ===== */
+.kt-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--grafit);color:var(--bialy);border-radius:var(--r);padding:clamp(28px,3.6vw,52px)}
+.kt-cta .tyt{max-width:22ch}
+.kt-siatka{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.kt-karta{background:var(--bialy);border-radius:var(--r);padding:clamp(22px,2.4vw,34px)}
+.kt-karta h3{font:400 13px/1 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--tusz2);margin-bottom:14px}
+.kt-karta p{font-size:16px}
+.kt-karta a{border-bottom:1px solid var(--linia)}
+.kt-mapa{grid-column:1/-1;border-radius:var(--r);overflow:hidden;height:clamp(260px,32vw,420px);background:var(--szary)}
+.kt-mapa iframe{width:100%;height:100%;border:0;filter:grayscale(1) contrast(.95)}
+
+/* ===== STOPKA ===== */
+.stopka{background:var(--cyprys2);color:rgba(248,247,244,.72);padding-top:clamp(56px,7vw,96px);overflow:hidden}
+.st-kol{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;font-size:14.5px}
+.st-kol div{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.st-kol b{font-weight:400;color:var(--bialy);font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+.st-kol a:hover{color:var(--bialy)}
+.st-znak{font:400 8.6vw/1 Cinzel,serif;color:var(--bialy);white-space:nowrap;text-align:center;margin:clamp(40px,6vw,80px) 0 0;letter-spacing:-.01em;opacity:.92}
+.st-dol{display:flex;justify-content:space-between;gap:16px;font-size:12.5px;padding:18px 0 22px;border-top:1px solid rgba(248,247,244,.12);margin-top:clamp(14px,2vw,24px)}
+.kino main{position:relative;z-index:1;background:var(--wapien);border-radius:0 0 40px 40px;box-shadow:0 50px 90px -30px rgba(0,0,0,.45)}
+.kino .stopka{position:fixed;left:0;right:0;bottom:0;z-index:0}
+
+/* KINO — dodatki scen */
+
+/* ===== TELEFON I TABLET (bez przypinania) ===== */
+@media (max-width:860px){
+  body{font-size:16px}
+  .bar{top:10px;height:58px;padding:0 6px 0 14px}
+  .bar-tel{display:none}
+  .burger{display:block}
+  .nav{position:fixed;left:0;right:0;top:66px;flex-direction:column;align-items:stretch;gap:0;padding:10px 18px 18px;border-radius:22px;
+    background:var(--bialy);color:var(--tusz);border:1px solid var(--linia);box-shadow:0 30px 60px -30px rgba(0,0,0,.4);
+    max-height:calc(100svh - 90px);overflow:auto;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .25s,visibility .25s}
+  .nav.otwarte{opacity:1;visibility:visible;transform:none}
+  .nav-grupa{border-bottom:1px solid var(--linia);padding:6px 0}
+  .nav-grupa:last-child{border-bottom:0}
+  .nav-gl{font:400 19px/1.2 Cinzel,serif;min-height:44px}
+  .nav-gl i{display:none}
+  .nav-panel{position:static;transform:none;opacity:1;visibility:visible;box-shadow:none;border:0;padding:0 0 6px;min-width:0;background:none}
+  .nav-panel::before{display:none}
+  .nav-panel a{padding:8px 12px;min-height:44px;display:flex;align-items:center}
+  .nav-panel small{display:none}
+  body.ciemne .bar{background:rgba(248,247,244,.72);color:var(--tusz)}
+
+  /* hero: stan A, potem stan B jako zwykłe bloki */
+  #start{padding:0 0 10px}
+  .pomnik{position:relative;height:min(118vw,620px);border-radius:0 0 26px 26px}
+  .pomnik img{top:60%;height:auto;width:118%}
+  .p-etykieta{display:none}
+  .napis{top:96px;font-size:11.4vw}
+  .napis .w3{margin-top:10px;font-size:13px}
+  .h-rog{display:none}
+  .h-karty{position:relative;right:auto;bottom:auto;margin:-64px auto 0;width:calc(100% - 28px);grid-template-columns:repeat(3,1fr)}
+  .h-k img{height:70px}
+  .h-k-opis{grid-column:1/-1;padding-top:6px}
+  .h-karty .btn{grid-column:1/-1;margin-top:4px;height:46px}
+  .h-blok{margin:20px 14px 0}
+  .h-cytat{margin:12px 14px 0}
+  .slot-b{display:none}
+
+  .ka-siatka,.pc-siatka,.py-siatka,.pr-panel{grid-template-columns:1fr}
+  .of-scena{display:block}
+  .of-foto{aspect-ratio:4/3;width:88%}
+  .of-karta{margin:-60px 0 0 8%}
+  .of-zasady{margin:-24px 6% 0 0}
+  .u-rzad{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px;align-items:start}
+  .u-opis{grid-column:1/-1;min-height:0}
+  .u-k{height:auto!important;aspect-ratio:3/4}
+  .u-k--b,.u-k--d{aspect-ratio:3/3.4;margin-top:40px}
+  .u-k--c{grid-column:1/-1;aspect-ratio:16/10}
+  .u-et{left:8px;right:8px;bottom:8px;padding:9px 8px 9px 12px}
+  .u-et i{width:30px;height:30px}
+  .u-pas{flex-direction:column;align-items:flex-start;width:calc(100% - 28px)}
+  .u-pas a{white-space:normal}
+  #kamienie .kamera{padding:64px 0}
+  .ka-duze{max-height:none;aspect-ratio:4/3.6}
+  .ka-taca{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .ka-tor li{flex-basis:120px;scroll-snap-align:start}
+  .pr-panel{margin:0 8px;min-height:0;padding:22px 14px 14px}
+  .pr-ekran{max-height:none}
+  .pr-min button span{display:none}
+  .pc-kroki{grid-template-columns:1fr;gap:0;margin-top:24px}
+  .pc-kroki::before{left:24px;right:auto;top:24px;bottom:24px;width:1px;height:auto}
+  .pc-kroki li{display:grid;grid-template-columns:48px 1fr;column-gap:16px;padding-bottom:20px}
+  .pc-kroki i{grid-row:1/3;margin:0}
+  .py-foto{max-width:none;aspect-ratio:16/9}
+  .kt-cta{flex-direction:column;align-items:flex-start}
+  .kt-siatka{grid-template-columns:1fr}
+  .st-kol{grid-template-columns:1fr 1fr}
+  .st-kol a{min-height:44px;display:inline-flex;align-items:center}
+  .st-dol{flex-direction:column}
+}
+
+
+/* ===== v2 — taca kamieni: przeciąganie, strzałki ===== */
+.ka-taca{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ka-taca.ciagnie{cursor:grabbing}
+.ka-tor li img{pointer-events:none}
+.ka-tor li:focus-visible{outline:none}
+.ka-tor li:focus-visible img{outline-color:var(--porost)}
+.ka-str{width:40px;height:40px;border-radius:50%;border:1px solid rgba(248,247,244,.25);color:var(--bialy);font-size:15px;margin-left:6px;transition:background .25s,color .25s}
+.ka-str:hover{background:var(--porost);color:var(--cyprys2);border-color:var(--porost)}
+@media (max-width:860px){ .ka-taca{touch-action:auto;cursor:auto} }
+.ka-taca{overflow-x:auto;scrollbar-width:none;scroll-behavior:auto}
+.ka-taca::-webkit-scrollbar{display:none}
+
+/* ===== v4 — SCENY PO HERO (tylko duży ekran). Z Mebli wzięta zasada (sceny z fazami, sterowane przewijaniem),
+   ale każda scena ma własny ruch: łuk nagrobka, ciemność rosnąca z ramki, płyta nasuwająca się od dołu.
+   Ruch wyłącznie w pionie i zmiana kształtu — bez przesuwania w lewo i prawo. ===== */
+.ka-tlo{display:none}
+/* O firmie: zdjęcie odsłania okno w kształcie łuku nagrobka, rosnące od dołu; karty dokładają się od dołu */
+.kino #o-firmie{height:280vh;padding:0}
+.kino #o-firmie .of-scena{position:static}
+.kino .of-foto{position:absolute;z-index:1;left:clamp(20px,4vw,64px);top:12vh;width:33vw;height:78vh;margin:0;aspect-ratio:auto;border-radius:0}
+.kino .of-foto img{position:absolute;left:50%;top:58%;width:auto;height:74%;max-width:none;object-fit:initial;transform:translate(-50%,-50%);
+  -webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent 100%);mask-image:radial-gradient(closest-side,#000 74%,transparent 100%)}
+.kino .of-karta{position:absolute;left:30vw;top:20vh;width:min(37vw,560px);margin:0}
+.kino .of-karta .tyt{font-size:clamp(24px,min(2.4vw,4.2vh),38px)}
+.kino .of-karta p{font-size:clamp(14px,min(1.1vw,1.95vh),16px);margin-top:12px}
+.kino .of-zasady{position:absolute;right:clamp(20px,4vw,64px);top:33vh;width:min(32vw,470px);margin:0}
+.kino .of-zasady li{padding:min(16px,1.8vh) 0}
+/* Kamień: na jasnym tle stoi samo zdjęcie kamienia, ciemne tło rośnie z jego ramki na cały ekran */
+.kino #kamienie{height:320vh;background:transparent}
+.kino #kamienie .kamera{height:100vh;padding:0}
+.kino .ka-tlo{display:block;position:absolute;inset:0;background:var(--cyprys2)}
+.kino .ka-siatka{position:relative;z-index:1}
+/* Projekty 3D: ciemna płyta nasuwa się od dołu na przypiętą scenę kamieni (ostatnie 100vh kamieni);
+   wizualizacja nabiera ostrości, szklana karta wjeżdża od dołu */
+.kino #projekty{position:relative;z-index:2;margin-top:-100vh;background:var(--wapien);border-radius:30px 30px 0 0;box-shadow:0 -40px 80px -30px rgba(0,0,0,.45)}
